@@ -13,7 +13,7 @@
 **Bus Sawari** is a redBus-inspired online bus ticket booking web application built specifically for **Nepal**, supporting intercity travel (e.g., Kathmandu, Pokhara, Chitwan, Lumbini, Butwal, Biratnagar, Dharan, Ilam).
 
 Core goals for v1:
-- Allow **Passengers** to search routes with **AD / BS (Bikram Sambat)** date toggle, filter by bus category & amenities, select seats using standardized layouts, lock seats temporarily during checkout, pay (simulated with a pluggable eSewa/Khalti sandbox adapter), download a **QR code PDF e-ticket**, cancel bookings with refund rules, and post trip reviews.
+- Allow **Passengers** to search routes with **AD / BS (Bikram Sambat)** date toggle, filter by bus category & amenities, select seats using standardized layouts, lock seats temporarily during checkout, pay via **eSewa / Khalti sandbox** (with simulated fallback for offline tests), download a **QR code PDF e-ticket**, cancel bookings with refund rules, and post trip reviews.
 - Allow **Bus Operators** to register/manage their buses using **SOP-standardized seat templates**, define routes with multiple **boarding & dropping points**, create schedules/trips, and view bookings/manifests.
 - Allow **Admins** to approve/reject operators, manage cities/amenities/templates, oversee bookings/refunds, and view platform analytics.
 - Demonstrate strong engineering rigor for the 5th-semester project: normalized **PostgreSQL schema + ER diagram**, raw **`pg` SQL migrations**, **concurrency-safe seat locking**, **unit & API tests**, and clean **incremental Git history**.
@@ -390,7 +390,7 @@ Each slice maps to its own Git branch (`slice-01-...` to `slice-12-...`), verifi
 | **04** | ~8% | Admin & Operator Core APIs | Operator approval, buses (SOP template validation), routes + boarding/dropping points, trips CRUD, manifest API + tests |
 | **05** | ~8% | Public Search & Filters API | `/trips` search by origin/dest/date/passengers/category/amenities, trip detail + seat availability query + tests |
 | **06** | ~8% | Seat Lock Engine & Transactions | `POST/DELETE /trips/:id/locks` with 10-min TTL, DB transaction + concurrency race-condition unit/integration test |
-| **07** | ~8% | Bookings, Payment Adapter & Refunds | `POST /bookings` transaction, `paymentAdapter.js` (simulated Success/Fail/Timeout), cancellation refund tiers + Jest tests |
+| **07** | ~8% | Bookings, eSewa/Khalti Sandbox & Refunds | `POST /bookings` transaction, `paymentAdapter.js` (**eSewa/Khalti sandbox** + simulated fallback for tests), cancellation refund tiers + Jest tests |
 | **08** | ~8% | Reviews API & Backend Polish | `POST /bookings/:id/review`, `GET /trips/:id/reviews`, global error handler & validation audit |
 | **09** | ~8% | Frontend Auth, Layout & Landing | Hero + Navy About + Search strip matching design system, Navbar/Footer, Login/Signup, `AuthContext`, protected routes |
 | **10** | ~8% | Passenger Search & Seat Selection | AD/BS date toggle, trip cards + filters, interactive SOP `SeatMap` with 10-min lock countdown, boarding/dropping points + Vitest tests |
