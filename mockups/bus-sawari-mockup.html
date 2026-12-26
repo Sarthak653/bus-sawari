@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bus Sawari — Interactive Mockup (Phase 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #14213D;
+      --navy-light: #1e3159;
+      --amber: #F5A524;
+      --amber-soft: #FEF3C7;
+      --teal: #0E9F8E;
+      --teal-dark: #0a7f71;
+      --teal-soft: #E6F7F5;
+      --cloud: #EEF1F7;
+      --surface: #FFFFFF;
+      --border: #D8DFE9;
+      --text: #14213D;
+      --muted: #5B677D;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(20, 33, 61, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cloud);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, .heading { font-family: 'Poppins', sans-serif; font-weight: 600; }
+
+    /* Phase 2 Mockup Bar */
+    .mockup-bar {
+      background: #0b1326;
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .mockup-bar-label {
+      display: flex; align-items: center; gap: 8px; font-weight: 500;
+    }
+    .mockup-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); display: inline-block; }
+    .mockup-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mockup-btn {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .mockup-btn:hover { background: rgba(255,255,255,0.18); }
+    .mockup-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 500; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-pill { border-radius: 999px; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--navy); }
+    .btn-outline:hover { background: var(--cloud); }
+    .btn-white { background: #fff; color: var(--navy); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+    /* App Navbar */
+    .app-nav {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .app-nav.transparent {
+      background: linear-gradient(to bottom, rgba(20,33,61,0.75), rgba(20,33,61,0));
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: #fff; cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: #fff;
+      display: grid; place-items: center; color: var(--teal); font-weight: 700; font-size: 18px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; cursor: pointer; }
+    .nav-links a:hover { color: var(--amber); }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 460px;
+      background:
+        linear-gradient(100deg, rgba(20,33,61,0.88) 0%, rgba(20,33,61,0.52) 55%, rgba(20,33,61,0.28) 100%),
+        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 96px 48px 64px;
+      color: #fff;
+    }
+    .hero-content { max-width: 560px; }
+    .hero h1 { font-size: 52px; line-height: 1.08; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--teal); }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.88); margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* About Section */
+    .about-band {
+      background: var(--navy);
+      color: #fff;
+      padding: 52px 48px 60px;
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .about-img {
+      width: 100%; height: 220px; border-radius: 14px; object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.12);
+    }
+    .about-copy h2 { font-size: 28px; margin-bottom: 12px; }
+    .about-copy p { color: rgba(255,255,255,0.82); font-size: 15px; margin-bottom: 10px; }
+
+    /* Search Strip */
+    .search-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.2fr 0.9fr auto;
+      gap: 12px;
+      background: rgba(255,255,255,0.08);
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      align-items: stretch;
+    }
+    .search-field {
+      background: rgba(238, 241, 247, 0.95);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .search-field label {
+      font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;
+    }
+    .search-field select, .search-field input {
+      border: none; background: transparent; font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 600; color: var(--navy); outline: none; width: 100%;
+    }
+    .adbs-toggle {
+      display: inline-flex; background: var(--navy); border-radius: 999px; padding: 2px; gap: 2px;
+    }
+    .adbs-toggle button {
+      border: none; background: transparent; color: #fff; font-size: 10px; font-weight: 600;
+      padding: 2px 7px; border-radius: 999px; cursor: pointer;
+    }
+    .adbs-toggle button.active { background: var(--amber); color: var(--navy); }
+
+    /* Cards & Layouts */
+    .page-wrap { max-width: 1160px; margin: 0 auto; padding: 28px 24px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-amber { background: var(--amber-soft); color: #92400e; }
+    .badge-navy { background: var(--cloud); color: var(--navy); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Search Results Layout */
+    .results-grid { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: start; }
+    .filter-group { margin-bottom: 18px; }
+    .filter-group h4 { font-size: 13px; margin-bottom: 8px; color: var(--navy); }
+    .filter-option { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 6px; cursor: pointer; color: var(--muted); }
+    .trip-card {
+      display: grid; grid-template-columns: 1.6fr 1fr 0.9fr; gap: 16px; align-items: center;
+      margin-bottom: 14px; transition: border-color 0.15s;
+    }
+    .trip-card:hover { border-color: var(--teal); }
+    .trip-route-time { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+    .time-big { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 600; color: var(--navy); }
+    .route-line { flex: 1; height: 2px; background: var(--border); position: relative; text-align: center; }
+    .route-line span {
+      position: relative; top: -11px; background: #fff; padding: 0 6px; font-size: 11px; color: var(--muted);
+    }
+    .amenities-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .price-block { text-align: right; }
+    .price-npr { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 600; color: var(--navy); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 48px 24px;
+    }
+    .empty-icon {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--cloud);
+      display: grid; place-items: center; margin: 0 auto 14px; font-size: 28px;
+    }
+
+    /* Seat Map View */
+    .seat-layout-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+    .lock-banner {
+      background: var(--amber-soft); border: 1px solid #fcd34d; color: #78350f;
+      padding: 12px 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; font-size: 13px; font-weight: 500;
+    }
+    .timer-pill {
+      background: var(--navy); color: var(--amber); padding: 4px 12px; border-radius: 999px;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px;
+    }
+    .bus-shell {
+      background: var(--cloud); border: 2px solid var(--navy); border-radius: 20px;
+      padding: 20px; max-width: 390px; margin: 0 auto;
+    }
+    .bus-front {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed var(--border);
+      font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+    .steering {
+      background: var(--navy); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11px;
+    }
+    .seat-grid-rows { display: flex; flex-direction: column; gap: 10px; }
+    .seat-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: center; }
+    .aisle { text-align: center; font-size: 10px; color: var(--muted); }
+    .seat-btn {
+      height: 40px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; color: var(--navy);
+      transition: all 0.12s;
+    }
+    .seat-btn:hover:not(:disabled) { border-color: var(--teal); transform: translateY(-1px); }
+    .seat-btn.selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .seat-btn.locked { background: var(--amber-soft); border-color: var(--amber); color: #92400e; cursor: not-allowed; }
+    .seat-btn.booked { background: #cbd5e1; border-color: #94a3b8; color: #475569; cursor: not-allowed; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; font-size: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-box { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border); background: #fff; }
+    .legend-box.selected { background: var(--teal); border-color: var(--teal); }
+    .legend-box.locked { background: var(--amber-soft); border-color: var(--amber); }
+    .legend-box.booked { background: #cbd5e1; border-color: #94a3b8; }
+
+    /* Form Controls */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 14px; color: var(--navy); background: #fff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal); }
+
+    /* Alert */
+    .alert {
+      padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .alert.show { display: flex; }
+    .alert-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
+    .alert-success { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #6ee7b7; }
+    .alert-amber { background: var(--amber-soft); color: #78350f; border: 1px solid #fcd34d; }
+
+    /* Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600; color: var(--navy); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+
+    /* Ticket Card */
+    .ticket-card {
+      border: 2px solid var(--navy); border-radius: 16px; overflow: hidden; background: #fff;
+      max-width: 760px; margin: 0 auto;
+    }
+    .ticket-top {
+      background: var(--navy); color: #fff; padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ticket-body {
+      padding: 24px; display: grid; grid-template-columns: 1fr 180px; gap: 24px; align-items: center;
+    }
+    .qr-box {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: var(--cloud);
+    }
+
+    /* Stars */
+    .stars { display: flex; gap: 6px; font-size: 24px; cursor: pointer; }
+    .star { color: #cbd5e1; }
+    .star.on { color: var(--amber); }
+
+    @media (max-width: 900px) {
+      .about-grid, .search-strip, .results-grid, .seat-layout-grid, .kpi-grid, .ticket-body, .trip-card {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 92px 24px 48px; }
+      .hero h1 { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Phase 2 Mockup Switcher -->
+  <div class="mockup-bar">
+    <div class="mockup-bar-label">
+      <span class="mockup-dot"></span>
+      <span>Bus Sawari — Phase 2 Interactive Mockup (Design System: Navy #14213D · Amber #F5A524 · Teal #0E9F8E · Cloud #EEF1F7)</span>
+    </div>
+    <div class="mockup-nav">
+      <button class="mockup-btn active" onclick="showView('landing')">1. Landing</button>
+      <button class="mockup-btn" onclick="showView('results')">2. Search Results</button>
+      <button class="mockup-btn" onclick="showView('seats')">3. Seat Lock</button>
+      <button class="mockup-btn" onclick="showView('checkout')">4. Checkout</button>
+      <button class="mockup-btn" onclick="showView('ticket')">5. QR E-Ticket</button>
+      <button class="mockup-btn" onclick="showView('operator')">6. Operator</button>
+      <button class="mockup-btn" onclick="showView('admin')">7. Admin</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: LANDING / HOME
+       ========================================================= -->
+  <section id="view-landing" class="view active">
+    <div style="position:relative;">
+      <header class="app-nav transparent">
+        <div class="brand" onclick="showView('landing')">
+          <div class="brand-icon">BS</div>
+          <span>bus-sawari</span>
+        </div>
+        <nav class="nav-links">
+          <a onclick="showView('landing')">Home</a>
+          <a href="#about-section">About</a>
+          <a onclick="showView('results')">Booking</a>
+          <a onclick="showView('operator')">Operator</a>
+          <a onclick="showView('admin')">Admin</a>
+          <button class="btn btn-teal btn-pill btn-sm" onclick="showView('results')">Book Now</button>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <div class="hero-content">
+          <h1>BOOK YOUR BUS<br />by <span>bus-sawari</span></h1>
+          <p>Fast, reliable intercity bus ticket booking across Nepal — from Kathmandu to Pokhara, Chitwan, Lumbini, Butwal &amp; beyond.</p>
+          <div class="hero-actions">
+            <button class="btn btn-danger btn-pill" onclick="alert('Mockup: Opens Login modal / page')">Log in</button>
+            <button class="btn btn-white btn-pill" onclick="alert('Mockup: Opens Sign Up modal / page')">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="about-section" class="about-band">
+      <div class="container">
+        <div class="about-grid">
+          <img class="about-img" src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="Nepal Highway Bus" />
+          <div class="about-copy">
+            <h2>About Bus Sawari</h2>
+            <p><strong>bus-sawari</strong> is an online bus ticket booking platform tailored for Nepal’s highways and travelers.</p>
+            <p>Compare Tourist, Sofa, AC, Deluxe, and HiAce buses, toggle between <strong>AD &amp; Bikram Sambat (BS)</strong> dates, pick your exact SOP-standardized seat with a 10-minute lock, and board with a downloadable <strong>QR e-ticket</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Search Strip -->
+        <div class="search-strip">
+          <div class="search-field">
+            <label>From</label>
+            <select id="fromCity">
+              <option>Kathmandu</option>
+              <option>Pokhara</option>
+              <option>Chitwan (Sauraha)</option>
+              <option>Butwal</option>
+              <option>Biratnagar</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>To</label>
+            <select id="toCity">
+              <option>Pokhara</option>
+              <option>Kathmandu</option>
+              <option>Chitwan (Sauraha)</option>
+              <option>Lumbini</option>
+              <option>Dharan</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>
+              <span>Date</span>
+              <span class="adbs-toggle">
+                <button id="toggle-ad" class="active" onclick="setCalMode('AD')">AD</button>
+                <button id="toggle-bs" onclick="setCalMode('BS')">BS</button>
+              </span>
+            </label>
+            <input id="dateDisplay" type="text" value="2026-12-25 (AD)" readonly />
+          </div>
+          <div class="search-field">
+            <label>Passengers</label>
+            <select id="paxCount">
+              <option>1 Adult</option>
+              <option selected>2 Adults</option>
+              <option>3 Adults</option>
+              <option>4 Adults</option>
+            </select>
+          </div>
+          <button class="btn btn-teal" style="padding:14px 28px; font-size:15px;" onclick="showView('results')">Search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: SEARCH RESULTS (+ EMPTY STATE TOGGLE)
+       ========================================================= -->
+  <section id="view-results" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari</span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('landing')">Home</a>
+        <a onclick="showView('ticket')">My Bookings</a>
+        <button class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.35);" onclick="toggleEmptyState()">Toggle Empty State</button>
+      </nav>
+    </header>
+
+    <div class="page-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h2 id="resultsTitle">Kathmandu → Pokhara</h2>
+          <p style="font-size:13px; color:var(--muted);">2026-12-25 AD / 2083-09-10 BS · 2 Passengers · 3 buses found</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showView('landing')">Modify Search</button>
+      </div>
+
+      <div class="results-grid">
+        <aside class="card">
+          <h3 style="font-size:16px; margin-bottom:14px;">Filters</h3>
+          <div class="filter-group">
+            <h4>Bus Category</h4>
+            <label class="filter-option"><input type="checkbox" checked /> Tourist AC</label>
+            <label class="filter-option"><input type="checkbox" checked /> Sofa / Luxury</label>
+            <label class="filter-option"><input type="checkbox" checked /> Deluxe</label>
+            <label class="filter-option"><input type="checkbox" checked /> HiAce / Micro</label>
+          </div>
+          <div class="filter-group">
+            <h4>Amenities</h4>
+            <label class="filter-option"><input type="checkbox" /> WiFi</label>
+            <label class="filter-option"><input type="checkbox" /> Charging Port</label>
+            <label class="filter-option"><input type="checkbox" /> Water Bottle</label>
+            <label class="filter-option"><input type="checkbox" /> Reclining Seat</label>
+          </div>
+          <div class="filter-group">
+            <h4>Departure Time</h4>
+            <label class="filter-option"><input type="checkbox" /> Morning (5 AM – 11 AM)</label>
+            <label class="filter-option"><input type="checkbox" /> Afternoon (12 PM – 5 PM)</label>
+            <label class="filter-option"><input type="checkbox" /> Night (6 PM – 11 PM)</label>
+          </div>
+        </aside>
+
+        <div>
+          <div id="tripList">
+            <div class="card trip-card">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h3 style="font-size:16px;">Swift Nepal Travels</h3>
+                  <span class="badge badge-teal">Sofa 2x1</span>
+                  <span class="badge badge-amber">★ 4.8 (124)</span>
+                </div>
+                <div class="trip-route-time">
+                  <span class="time-big">07:00 AM</span>
+                  <div class="route-line"><span>6h 30m</span></div>
+                  <span class="time-big">01:30 PM</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">Boarding: Sorhakhutte / Kalanki → Dropping: Tourist Bus Park</div>
+                <div class="amenities-row">
+                  <span class="badge badge-navy">WiFi</span>
+                  <span class="badge badge-navy">AC</span>
+                  <span class="badge badge-navy">Charging</span>
+                  <span class="badge badge-navy">Water</span>
+                </div>
+              </div>
+              <div style="text-align:center; font-size:13px; color:var(--muted);">
+                <div><strong style="color:var(--teal);">14 seats</strong> available</div>
+                <div>SOP: <code>SOFA_2X1_27</code></div>
+              </div>
+              <div class="price-block">
+                <div class="price-npr">NPR 1,500</div>
+                <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">per seat</div>
+                <button class="btn btn-teal btn-sm" onclick="selectTrip('Swift Nepal Travels', 1500, 'SOFA_2X1_27')">Select Seats</button>
+              </div>
+            </div>
+
+            <div class="card trip-card">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h3 style="font-size:16px;">Greenline Deluxe</h3>
+                  <span class="badge badge-navy">Tourist 2x2</span>
+                  <span class="badge badge-amber">★ 4.6 (89)</span>
+                </div>
+                <div class="trip-route-time">
+                  <span class="time-big">07:30 AM</span>
+                  <div class="route-line"><span>7h 00m</span></div>
+                  <span class="time-big">02:30 PM</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">Boarding: Gongabu / Kalanki → Dropping: Prithvi Chowk</div>
+                <div class="amenities-row">
+                  <span class="badge badge-navy">AC</span>
+                  <span class="badge badge-navy">WiFi</span>
+                  <span class="badge badge-navy">Blanket</span>
+                </div>
+              </div>
+              <div style="text-align:center; font-size:13px; color:var(--muted);">
+                <div><strong style="color:var(--teal);">19 seats</strong> available</div>
+                <div>SOP: <code>STANDARD_2X2_35</code></div>
+              </div>
+              <div class="price-block">
+                <div class="price-npr">NPR 1,200</div>
+                <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">per seat</div>
+                <button class="btn btn-teal btn-sm" onclick="selectTrip('Greenline Deluxe', 1200, 'STANDARD_2X2_35')">Select Seats</button>
+              </div>
+            </div>
+
+            <div class="card trip-card">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h3 style="font-size:16px;">Pokhara Express HiAce</h3>
+                  <span class="badge badge-navy">HiAce Micro</span>
+                  <span class="badge badge-amber">★ 4.4 (42)</span>
+                </div>
+                <div class="trip-route-time">
+                  <span class="time-big">09:00 AM</span>
+                  <div class="route-line"><span>5h 45m</span></div>
+                  <span class="time-big">02:45 PM</span>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">Boarding: Gongabu Micro Park → Dropping: Prithvi Chowk</div>
+                <div class="amenities-row">
+                  <span class="badge badge-navy">AC</span>
+                  <span class="badge badge-navy">Charging</span>
+                </div>
+              </div>
+              <div style="text-align:center; font-size:13px; color:var(--muted);">
+                <div><strong style="color:var(--amber);">3 seats</strong> left</div>
+                <div>SOP: <code>HIACE_14</code></div>
+              </div>
+              <div class="price-block">
+                <div class="price-npr">NPR 850</div>
+                <div style="font-size:11px; color:var(--muted); margin-bottom:10px;">per seat</div>
+                <button class="btn btn-teal btn-sm" onclick="selectTrip('Pokhara Express HiAce', 850, 'HIACE_14')">Select Seats</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyStateCard" class="card empty-state" style="display:none;">
+            <div class="empty-icon">🚌</div>
+            <h3 style="margin-bottom:6px;">No buses found for this filter</h3>
+            <p style="font-size:14px; color:var(--muted); max-width:380px; margin:0 auto 16px;">Try clearing your amenity filters or selecting a different AD/BS travel date.</p>
+            <button class="btn btn-teal btn-sm" onclick="toggleEmptyState()">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: SEAT SELECTION + TEMPORARY LOCK
+       ========================================================= -->
+  <section id="view-seats" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari</span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('results')">← Back to Results</a>
+      </nav>
+    </header>
+
+    <div class="page-wrap">
+      <div class="lock-banner">
+        <span>⏳ Selected seats are temporarily locked for you to prevent double booking.</span>
+        <span class="timer-pill" id="lockTimer">10:00</span>
+      </div>
+
+      <div class="seat-layout-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div>
+              <h3 id="seatTripName">Greenline Deluxe</h3>
+              <p style="font-size:12px; color:var(--muted);">Kathmandu → Pokhara · SOP Template</p>
+            </div>
+            <select id="sopSwitcher" onchange="renderSeatMap()" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); font-size:12px;">
+              <option value="STANDARD_2X2_35">STANDARD_2X2_35</option>
+              <option value="SOFA_2X1_27">SOFA_2X1_27</option>
+              <option value="HIACE_14">HIACE_14</option>
+            </select>
+          </div>
+
+          <div class="bus-shell">
+            <div class="bus-front">
+              <span>ENTRY DOOR</span>
+              <span class="steering">DRIVER</span>
+            </div>
+            <div id="seatGrid" class="seat-grid-rows"></div>
+          </div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="legend-box"></span> Available</div>
+            <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+            <div class="legend-item"><span class="legend-box locked"></span> Locked (hold)</div>
+            <div class="legend-item"><span class="legend-box booked"></span> Booked</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Trip Summary &amp; Points</h3>
+          <div class="field">
+            <label>Boarding Point</label>
+            <select id="boardingPoint">
+              <option>Kalanki (07:30 AM)</option>
+              <option>Gongabu Bus Park (07:00 AM)</option>
+              <option>Koteshwor (06:45 AM)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Dropping Point</label>
+            <select id="droppingPoint">
+              <option>Prithvi Chowk, Pokhara</option>
+              <option>Tourist Bus Park, Lakeside</option>
+            </select>
+          </div>
+
+          <div style="background:var(--cloud); border-radius:10px; padding:14px; margin:16px 0; font-size:13px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>Selected Seats</span>
+              <strong id="selectedSeatsLabel">None</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>Fare per Seat</span>
+              <strong id="seatFareLabel">NPR 1,200</strong>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:8px 0;" />
+            <div style="display:flex; justify-content:space-between; font-size:15px;">
+              <strong>Total Amount</strong>
+              <strong id="totalFareLabel" style="color:var(--teal-dark);">NPR 0</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-teal" style="width:100%;" onclick="goCheckout()">Continue to Checkout</button>
+          <p id="seatError" style="color:var(--danger); font-size:12px; margin-top:8px; display:none;">Please select at least 1 seat to lock and continue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 4: CHECKOUT & SIMULATED PAYMENT
+       ========================================================= -->
+  <section id="view-checkout" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari</span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('seats')">← Back to Seats</a>
+      </nav>
+    </header>
+
+    <div class="page-wrap">
+      <div id="paymentAlert" class="alert"></div>
+
+      <div class="seat-layout-grid">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Passenger Details</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" value="Sarthak Sharma" />
+            </div>
+            <div class="field">
+              <label>Phone Number</label>
+              <input type="text" value="+977 9841-000000" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Email (for E-Ticket)</label>
+              <input type="email" value="sarthak@example.com" />
+            </div>
+            <div class="field">
+              <label>Gender</label>
+              <select><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+          </div>
+
+          <h4 style="margin:18px 0 10px; font-size:14px;">Payment Adapter (Simulated Demo Mode)</h4>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">eSewa / Khalti sandbox plugs into the same adapter interface. Test each payment outcome below:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-teal" onclick="simulatePayment('success')">Simulate Payment Success</button>
+            <button class="btn btn-danger" onclick="simulatePayment('fail')">Simulate Fail</button>
+            <button class="btn btn-amber" onclick="simulatePayment('timeout')">Simulate Timeout</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Booking Summary</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;" id="checkoutTripInfo">Greenline Deluxe · Kathmandu → Pokhara</p>
+          <div style="font-size:13px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between;"><span>Seats</span><strong id="checkoutSeats">A1</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Boarding</span><strong id="checkoutBoarding">Kalanki (07:30 AM)</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>Dropping</span><strong id="checkoutDropping">Prithvi Chowk</strong></div>
+            <hr style="border:none; border-top:1px solid var(--border);" />
+            <div style="display:flex; justify-content:space-between; font-size:16px;"><strong>Total</strong><strong id="checkoutTotal" style="color:var(--teal-dark);">NPR 1,200</strong></div>
+          </div>
+          <div style="margin-top:16px; background:var(--cloud); padding:12px; border-radius:8px; font-size:12px; color:var(--muted);">
+            <strong>Cancellation Policy:</strong><br />
+            ≥ 24h before departure → 80% refund<br />
+            6–24h before departure → 50% refund<br />
+            &lt; 6h before departure → non-refundable
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 5: QR E-TICKET, CANCELLATION & REVIEW
+       ========================================================= -->
+  <section id="view-ticket" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari</span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('results')">Book Another Trip</a>
+      </nav>
+    </header>
+
+    <div class="page-wrap">
+      <div id="cancelAlert" class="alert alert-amber"></div>
+
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <div>
+            <div style="font-size:11px; opacity:0.8; letter-spacing:0.06em;">CONFIRMED E-TICKET</div>
+            <h2 style="font-size:22px;">Kathmandu → Pokhara</h2>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; opacity:0.8;">BOOKING CODE</div>
+            <div style="font-family:'Poppins',sans-serif; font-size:18px; color:var(--amber);">BSW-2026-4821</div>
+          </div>
+        </div>
+        <div class="ticket-body">
+          <div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13px; margin-bottom:16px;">
+              <div><span style="color:var(--muted); font-size:11px;">PASSENGER</span><br /><strong>Sarthak Sharma</strong></div>
+              <div><span style="color:var(--muted); font-size:11px;">OPERATOR</span><br /><strong id="ticketOp">Greenline Deluxe</strong></div>
+              <div><span style="color:var(--muted); font-size:11px;">DATE (AD / BS)</span><br /><strong>2026-12-25 / 2083-09-10</strong></div>
+              <div><span style="color:var(--muted); font-size:11px;">SEATS</span><br /><strong id="ticketSeats">A1</strong></div>
+              <div><span style="color:var(--muted); font-size:11px;">BOARDING</span><br /><strong id="ticketBoarding">Kalanki (07:30 AM)</strong></div>
+              <div><span style="color:var(--muted); font-size:11px;">TOTAL PAID</span><br /><strong id="ticketTotal" style="color:var(--teal-dark);">NPR 1,200</strong></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-teal btn-sm" onclick="window.print()">Download PDF / Print</button>
+              <button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#fca5a5;" onclick="previewCancel()">Cancel Ticket (Preview Refund)</button>
+            </div>
+          </div>
+          <div class="qr-box">
+            <!-- Placeholder inline SVG QR -->
+            <svg width="110" height="110" viewBox="0 0 110 110" aria-label="QR Code">
+              <rect width="110" height="110" fill="#fff" />
+              <rect x="8" y="8" width="28" height="28" fill="#14213D" />
+              <rect x="13" y="13" width="18" height="18" fill="#fff" />
+              <rect x="17" y="17" width="10" height="10" fill="#14213D" />
+              <rect x="74" y="8" width="28" height="28" fill="#14213D" />
+              <rect x="79" y="13" width="18" height="18" fill="#fff" />
+              <rect x="83" y="17" width="10" height="10" fill="#14213D" />
+              <rect x="8" y="74" width="28" height="28" fill="#14213D" />
+              <rect x="13" y="79" width="18" height="18" fill="#fff" />
+              <rect x="17" y="83" width="10" height="10" fill="#14213D" />
+              <rect x="44" y="14" width="8" height="8" fill="#0E9F8E" />
+              <rect x="56" y="22" width="8" height="8" fill="#14213D" />
+              <rect x="44" y="44" width="18" height="18" fill="#14213D" />
+              <rect x="68" y="48" width="12" height="12" fill="#F5A524" />
+              <rect x="46" y="72" width="10" height="10" fill="#14213D" />
+              <rect x="64" y="70" width="14" height="14" fill="#0E9F8E" />
+              <rect x="82" y="84" width="18" height="14" fill="#14213D" />
+            </svg>
+            <div style="font-size:10px; color:var(--muted); margin-top:6px;">Scan at boarding</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Trip Review Card -->
+      <div class="card" style="max-width:760px; margin:20px auto 0;">
+        <h3 style="margin-bottom:6px;">Rate Your Trip (Post-Trip Review)</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Available after departure for confirmed bookings.</p>
+        <div class="stars" id="starRow">
+          <span class="star on" onclick="setRating(1)">★</span>
+          <span class="star on" onclick="setRating(2)">★</span>
+          <span class="star on" onclick="setRating(3)">★</span>
+          <span class="star on" onclick="setRating(4)">★</span>
+          <span class="star" onclick="setRating(5)">★</span>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <textarea rows="2" placeholder="Share feedback on punctuality, cleanliness, and driver safety..."></textarea>
+        </div>
+        <button class="btn btn-navy btn-sm" onclick="alert('Mockup: Review saved (1 review per booking)!')">Submit Review</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 6: OPERATOR DASHBOARD
+       ========================================================= -->
+  <section id="view-operator" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari <small style="font-weight:400; font-size:12px; opacity:0.75;">Operator</small></span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('landing')">Passenger View</a>
+        <span class="badge badge-teal">Approved Operator</span>
+      </nav>
+    </header>
+    <div class="page-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2>Operator Dashboard — Greenline Deluxe</h2>
+        <button class="btn btn-teal btn-sm" onclick="alert('Mockup: Opens Add Bus form (select SOP seat template)')">+ Add Bus / Schedule</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Active Buses</div><div class="kpi-value">6</div></div>
+        <div class="kpi-card"><div class="kpi-label">Scheduled Trips</div><div class="kpi-value">14</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tickets Sold (Month)</div><div class="kpi-value">318</div></div>
+        <div class="kpi-card"><div class="kpi-label">Revenue (NPR)</div><div class="kpi-value">3.8L</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Fleet &amp; Scheduled Trips</h3>
+        <table>
+          <thead><tr><th>Bus / Reg No</th><th>Category</th><th>SOP Template</th><th>Route</th><th>Booked</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>BA 1 PA 1024</td><td>Tourist AC</td><td><code>STANDARD_2X2_35</code></td><td>Kathmandu → Pokhara</td><td>24 / 35</td><td><button class="btn btn-outline btn-sm" onclick="alert('Mockup: Shows passenger manifest table')">Manifest</button></td></tr>
+            <tr><td>BA 2 PA 2288</td><td>Sofa Luxury</td><td><code>SOFA_2X1_27</code></td><td>Kathmandu → Chitwan</td><td>18 / 27</td><td><button class="btn btn-outline btn-sm" onclick="alert('Mockup: Shows passenger manifest table')">Manifest</button></td></tr>
+            <tr><td>BA 3 PA 9910</td><td>HiAce Micro</td><td><code>HIACE_14</code></td><td>Pokhara → Butwal</td><td>11 / 14</td><td><button class="btn btn-outline btn-sm" onclick="alert('Mockup: Shows passenger manifest table')">Manifest</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 7: ADMIN DASHBOARD
+       ========================================================= -->
+  <section id="view-admin" class="view">
+    <header class="app-nav">
+      <div class="brand" onclick="showView('landing')">
+        <div class="brand-icon">BS</div><span>bus-sawari <small style="font-weight:400; font-size:12px; opacity:0.75;">Admin</small></span>
+      </div>
+      <nav class="nav-links">
+        <a onclick="showView('landing')">Passenger View</a>
+        <span class="badge badge-amber">Super Admin</span>
+      </nav>
+    </header>
+    <div class="page-wrap">
+      <h2 style="margin-bottom:20px;">Platform Admin Overview</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Registered Users</div><div class="kpi-value">1,240</div></div>
+        <div class="kpi-card"><div class="kpi-label">Approved Operators</div><div class="kpi-value">18</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-value" style="color:var(--amber);">2</div></div>
+        <div class="kpi-card"><div class="kpi-label">Gross Bookings (NPR)</div><div class="kpi-value">14.2L</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px;">Operator Approvals</h3>
+        <table>
+          <thead><tr><th>Company</th><th>License No</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Lumbini Yatra Pvt. Ltd.</td><td>NP-DOT-4412</td>
+              <td><span id="opStatus1" class="badge badge-amber">pending</span></td>
+              <td>
+                <button class="btn btn-teal btn-sm" onclick="setOpStatus('opStatus1', 'approved')">Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="setOpStatus('opStatus1', 'suspended')">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Ilam Hill Express</td><td>NP-DOT-4890</td>
+              <td><span id="opStatus2" class="badge badge-amber">pending</span></td>
+              <td>
+                <button class="btn btn-teal btn-sm" onclick="setOpStatus('opStatus2', 'approved')">Approve</button>
+                <button class="btn btn-outline btn-sm" onclick="setOpStatus('opStatus2', 'suspended')">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const state = {
+      tripName: 'Greenline Deluxe',
+      fare: 1200,
+      selectedSeats: ['A1'],
+      timerSec: 600,
+      timerHandle: null,
+      emptyShown: false
+    };
+
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      document.querySelectorAll('.mockup-btn').forEach(b => b.classList.remove('active'));
+      const idx = ['landing','results','seats','checkout','ticket','operator','admin'].indexOf(id);
+      if (idx >= 0) document.querySelectorAll('.mockup-btn')[idx].classList.add('active');
+      if (id === 'seats') { renderSeatMap(); startTimer(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCalMode(mode) {
+      document.getElementById('toggle-ad').classList.toggle('active', mode === 'AD');
+      document.getElementById('toggle-bs').classList.toggle('active', mode === 'BS');
+      document.getElementById('dateDisplay').value = mode === 'AD' ? '2026-12-25 (AD)' : '2083-09-10 (BS)';
+    }
+
+    function toggleEmptyState() {
+      state.emptyShown = !state.emptyShown;
+      document.getElementById('tripList').style.display = state.emptyShown ? 'none' : 'block';
+      document.getElementById('emptyStateCard').style.display = state.emptyShown ? 'block' : 'none';
+    }
+
+    function selectTrip(name, fare, template) {
+      state.tripName = name;
+      state.fare = fare;
+      state.selectedSeats = [];
+      document.getElementById('seatTripName').textContent = name;
+      document.getElementById('sopSwitcher').value = template;
+      updateSeatSummary();
+      showView('seats');
+    }
+
+    function renderSeatMap() {
+      const tpl = document.getElementById('sopSwitcher').value;
+      const grid = document.getElementById('seatGrid');
+      grid.innerHTML = '';
+      const booked = new Set(['A2', 'B1', 'A4', 'M2']);
+      const locked = new Set(['B2', 'A3', 'M3']);
+
+      let rows = [];
+      if (tpl === 'STANDARD_2X2_35') {
+        rows = [
+          ['A1','A2','','B1','B2'],
+          ['A3','A4','','B3','B4'],
+          ['A5','A6','','B5','B6'],
+          ['A7','A8','','B7','B8'],
+          ['L1','L2','L3','L4','L5']
+        ];
+      } else if (tpl === 'SOFA_2X1_27') {
+        rows = [
+          ['A1','A2','','','B1'],
+          ['A3','A4','','','B2'],
+          ['A5','A6','','','B3'],
+          ['A7','A8','','','B4'],
+          ['L1','L2','L3','','L4']
+        ];
+      } else {
+        rows = [
+          ['F1','','','',''],
+          ['M1','M2','','M3',''],
+          ['M4','M5','','M6',''],
+          ['M7','M8','M9','M10',''],
+          ['M11','M12','','M13','']
+        ];
+      }
+
+      rows.forEach(r => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'seat-row';
+        r.forEach(code => {
+          if (!code) {
+            const sp = document.createElement('div');
+            sp.className = 'aisle';
+            rowEl.appendChild(sp);
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.className = 'seat-btn';
+          btn.textContent = code;
+          if (booked.has(code)) { btn.classList.add('booked'); btn.disabled = true; }
+          else if (locked.has(code)) { btn.classList.add('locked'); btn.disabled = true; }
+          else if (state.selectedSeats.includes(code)) { btn.classList.add('selected'); }
+          btn.onclick = () => toggleSeat(code, btn);
+          rowEl.appendChild(btn);
+        });
+        grid.appendChild(rowEl);
+      });
+      updateSeatSummary();
+    }
+
+    function toggleSeat(code, btn) {
+      if (state.selectedSeats.includes(code)) {
+        state.selectedSeats = state.selectedSeats.filter(s => s !== code);
+        btn.classList.remove('selected');
+      } else {
+        state.selectedSeats.push(code);
+        btn.classList.add('selected');
+      }
+      document.getElementById('seatError').style.display = 'none';
+      updateSeatSummary();
+    }
+
+    function updateSeatSummary() {
+      const total = state.selectedSeats.length * state.fare;
+      document.getElementById('selectedSeatsLabel').textContent = state.selectedSeats.length ? state.selectedSeats.join(', ') : 'None';
+      document.getElementById('seatFareLabel').textContent = 'NPR ' + state.fare.toLocaleString();
+      document.getElementById('totalFareLabel').textContent = 'NPR ' + total.toLocaleString();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerHandle);
+      state.timerSec = 600;
+      const tick = () => {
+        const m = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+        const s = String(state.timerSec % 60).padStart(2, '0');
+        document.getElementById('lockTimer').textContent = `${m}:${s}`;
+        if (state.timerSec > 0) state.timerSec--;
+      };
+      tick();
+      state.timerHandle = setInterval(tick, 1000);
+    }
+
+    function goCheckout() {
+      if (!state.selectedSeats.length) {
+        document.getElementById('seatError').style.display = 'block';
+        return;
+      }
+      const total = state.selectedSeats.length * state.fare;
+      document.getElementById('checkoutTripInfo').textContent = state.tripName + ' · Kathmandu → Pokhara';
+      document.getElementById('checkoutSeats').textContent = state.selectedSeats.join(', ');
+      document.getElementById('checkoutBoarding').textContent = document.getElementById('boardingPoint').value;
+      document.getElementById('checkoutDropping').textContent = document.getElementById('droppingPoint').value;
+      document.getElementById('checkoutTotal').textContent = 'NPR ' + total.toLocaleString();
+      document.getElementById('paymentAlert').className = 'alert';
+      showView('checkout');
+    }
+
+    function simulatePayment(outcome) {
+      const alertEl = document.getElementById('paymentAlert');
+      if (outcome === 'success') {
+        document.getElementById('ticketOp').textContent = state.tripName;
+        document.getElementById('ticketSeats').textContent = state.selectedSeats.join(', ') || 'A1';
+        document.getElementById('ticketBoarding').textContent = document.getElementById('boardingPoint').value;
+        document.getElementById('ticketTotal').textContent = 'NPR ' + (Math.max(1, state.selectedSeats.length) * state.fare).toLocaleString();
+        showView('ticket');
+      } else if (outcome === 'fail') {
+        alertEl.className = 'alert alert-danger show';
+        alertEl.innerHTML = '<span>Payment declined by gateway. Your seat lock is still active — please retry.</span>';
+      } else {
+        alertEl.className = 'alert alert-amber show';
+        alertEl.innerHTML = '<span>Payment timed out. Please retry before your 10-minute seat lock expires.</span>';
+      }
+    }
+
+    function previewCancel() {
+      const el = document.getElementById('cancelAlert');
+      const refund = Math.round(Math.max(1, state.selectedSeats.length) * state.fare * 0.8);
+      el.className = 'alert alert-amber show';
+      el.innerHTML = `<span><strong>Refund Preview (≥24h before departure):</strong> 80% refund = <strong>NPR ${refund.toLocaleString()}</strong>. Seats will be released immediately upon confirmation.</span>`;
+    }
+
+    function setRating(n) {
+      document.querySelectorAll('#starRow .star').forEach((s, i) => s.classList.toggle('on', i < n));
+    }
+
+    function setOpStatus(id, status) {
+      const el = document.getElementById(id);
+      el.textContent = status;
+      el.className = 'badge ' + (status === 'approved' ? 'badge-teal' : 'badge-danger');
+    }
+
+    // Initialize seat map on load
+    renderSeatMap();
+  </script>
+</body>
+</html>
