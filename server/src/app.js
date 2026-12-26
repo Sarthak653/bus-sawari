@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const authRoutes = require('./modules/auth/auth.routes');
 
 const app = express();
 
@@ -19,6 +20,9 @@ app.get('/api/v1/health', (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Auth routes (Slice 03)
+app.use('/api/v1/auth', authRoutes);
 
 // 404 fallback
 app.use((req, res) => {

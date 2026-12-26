@@ -1,14 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import App from '../App.jsx';
 
-describe('App (Slice 01 smoke test)', () => {
-  it('renders the Bus Sawari heading and brand token labels', () => {
+describe('App (Slice 03 — Landing & Auth UI)', () => {
+  it('renders the hero heading and toggles AD/BS date', () => {
     render(<App />);
-    expect(screen.getByText(/Bus Sawari Design System Ready/i)).toBeInTheDocument();
-    expect(screen.getByText('#14213D')).toBeInTheDocument();
-    expect(screen.getByText('#F5A524')).toBeInTheDocument();
-    expect(screen.getByText('#0E9F8E')).toBeInTheDocument();
-    expect(screen.getByText('#EEF1F7')).toBeInTheDocument();
+    expect(screen.getByText(/BOOK YOUR BUS/i)).toBeInTheDocument();
+    expect(screen.getByText('2026-12-25 (AD)')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'BS' }));
+    expect(screen.getByText('2083-09-10 (BS)')).toBeInTheDocument();
   });
 });
