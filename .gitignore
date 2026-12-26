@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Private team checkpoint notes (keep local only)
+docs/checkpoint-*.md
