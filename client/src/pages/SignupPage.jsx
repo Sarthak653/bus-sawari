@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 export default function SignupPage() {
   const { saveAuth } = useAuth();
   const navigate = useNavigate();
-  const [role, setRole] = useState('passenger');
+  const [isOperator, setIsOperator] = useState(false);
   const [form, setForm] = useState({
     full_name: '',
     email: '',
@@ -28,8 +28,9 @@ export default function SignupPage() {
     setError('');
     setLoading(true);
     try {
-      const endpoint =
-        role === 'operator' ? '/api/v1/auth/register-operator' : '/api/v1/auth/register';
+      const endpoint = isOperator
+        ? '/api/v1/auth/register-operator'
+        : '/api/v1/auth/register';
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -54,29 +55,14 @@ export default function SignupPage() {
           onSubmit={handleSubmit}
           className="bg-white border border-slate-200 rounded-2xl shadow-sm p-8 w-full max-w-md"
         >
-          <h1 className="font-heading font-semibold text-2xl text-navy mb-1">Create account</h1>
-          <p className="text-sm text-slate-500 mb-5">Join Bus Sawari as a passenger or bus operator.</p>
-
-          <div className="grid grid-cols-2 gap-2 bg-cloud p-1 rounded-xl mb-5">
-            <button
-              type="button"
-              onClick={() => setRole('passenger')}
-              className={`py-2 text-sm font-medium rounded-lg transition ${
-                role === 'passenger' ? 'bg-navy text-white' : 'text-navy'
-              }`}
-            >
-              Passenger
-            </button>
-            <button
-              type="button"
-              onClick={() => setRole('operator')}
-              className={`py-2 text-sm font-medium rounded-lg transition ${
-                role === 'operator' ? 'bg-navy text-white' : 'text-navy'
-              }`}
-            >
-              Bus Operator
-            </button>
-          </div>
+          <h1 className="font-heading font-semibold text-2xl text-navy mb-1">
+            {isOperator ? 'Register your fleet' : 'Create your account'}
+          </h1>
+          <p className="text-sm text-slate-500 mb-6">
+            {isOperator
+              ? 'Partner with Bus Sawari. Accounts are verified by our team before going live.'
+              : 'Book intercity bus tickets across Nepal in seconds.'}
+          </p>
 
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg p-3 mb-4">
@@ -84,53 +70,94 @@ export default function SignupPage() {
             </div>
           )}
 
-          <div className="space-y-3 mb-6">
-            <input
-              required
-              placeholder="Full Name"
-              value={form.full_name}
-              onChange={(e) => update('full_name', e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-            />
-            <input
-              type="email"
-              required
-              placeholder="Email address"
-              value={form.email}
-              onChange={(e) => update('email', e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-            />
-            <input
-              placeholder="Phone (+977 ...)"
-              value={form.phone}
-              onChange={(e) => update('phone', e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-            />
-            <input
-              type="password"
-              required
-              minLength={6}
-              placeholder="Password (min 6 chars)"
-              value={form.password}
-              onChange={(e) => update('password', e.target.value)}
-              className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-            />
-            {role === 'operator' && (
+          <div className="space-y-4 mb-6">
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Full name
+              </label>
+              <input
+                required
+                placeholder="Sita Gurung"
+                value={form.full_name}
+                onChange={(e) => update('full_name', e.target.value)}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Email address
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={form.email}
+                onChange={(e) => update('email', e.target.value)}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Phone number
+              </label>
+              <div className="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:border-teal-brand">
+                <span className="bg-cloud text-slate-600 text-sm font-medium px-3 py-2.5 border-r border-slate-300">
+                  +977
+                </span>
+                <input
+                  type="tel"
+                  placeholder="9841234567"
+                  value={form.phone}
+                  onChange={(e) => update('phone', e.target.value)}
+                  className="w-full px-3 py-2.5 text-sm outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                placeholder="Create a password"
+                value={form.password}
+                onChange={(e) => update('password', e.target.value)}
+                className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
+              />
+              <p className="text-[11px] text-slate-400 mt-1">Minimum 6 characters</p>
+            </div>
+
+            {isOperator && (
               <>
-                <input
-                  required
-                  placeholder="Company Name (e.g. Greenline Deluxe)"
-                  value={form.company_name}
-                  onChange={(e) => update('company_name', e.target.value)}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-                />
-                <input
-                  required
-                  placeholder="DOT License Number"
-                  value={form.license_no}
-                  onChange={(e) => update('license_no', e.target.value)}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
-                />
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    Company name
+                  </label>
+                  <input
+                    required
+                    placeholder="Greenline Deluxe Pvt. Ltd."
+                    value={form.company_name}
+                    onChange={(e) => update('company_name', e.target.value)}
+                    className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    DOT license number
+                  </label>
+                  <input
+                    required
+                    placeholder="NP-DOT-0000"
+                    value={form.license_no}
+                    onChange={(e) => update('license_no', e.target.value)}
+                    className="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-teal-brand"
+                  />
+                </div>
               </>
             )}
           </div>
@@ -140,7 +167,11 @@ export default function SignupPage() {
             disabled={loading}
             className="w-full bg-teal-brand hover:bg-teal-700 disabled:opacity-60 text-white font-semibold py-2.5 rounded-lg transition"
           >
-            {loading ? 'Creating account...' : 'Sign Up'}
+            {loading
+              ? 'Creating account...'
+              : isOperator
+                ? 'Submit Operator Application'
+                : 'Create Account'}
           </button>
 
           <p className="text-sm text-slate-500 text-center mt-5">
@@ -149,6 +180,35 @@ export default function SignupPage() {
               Log in
             </Link>
           </p>
+
+          <div className="border-t border-slate-200 mt-5 pt-4 text-center">
+            {isOperator ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOperator(false);
+                  setError('');
+                }}
+                className="text-xs text-slate-500 hover:text-navy font-medium"
+              >
+                &larr; Back to passenger sign up
+              </button>
+            ) : (
+              <p className="text-xs text-slate-500">
+                Bus operator?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOperator(true);
+                    setError('');
+                  }}
+                  className="text-navy font-semibold hover:text-teal-brand underline-offset-2 hover:underline"
+                >
+                  Register your fleet
+                </button>
+              </p>
+            )}
+          </div>
         </form>
       </main>
       <Footer />

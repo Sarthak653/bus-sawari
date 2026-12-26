@@ -13,8 +13,25 @@ export default function Navbar({ transparent = false }) {
       }`}
     >
       <Link to="/" className="flex items-center gap-2.5 font-heading font-bold text-xl">
-        <span className="w-9 h-9 rounded-lg bg-white text-teal-brand flex items-center justify-center text-sm font-bold">
-          BS
+        <span className="w-9 h-9 rounded-lg bg-white text-teal-brand flex items-center justify-center shadow-sm">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 6v6" />
+            <path d="M16 6v6" />
+            <path d="M2 12h20" />
+            <path d="M4 18h16a2 2 0 0 0 2-2V6a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v10a2 2 0 0 0 2 2Z" />
+            <circle cx="7" cy="18" r="2" />
+            <circle cx="17" cy="18" r="2" />
+          </svg>
         </span>
         <span>bus-sawari</span>
       </Link>
