@@ -208,12 +208,12 @@ export default function SearchResultsPage() {
                       NPR {trip.fare.toLocaleString()}
                     </div>
                     <div className="text-[11px] text-slate-400 mb-2">per seat</div>
-                    <button
-                      onClick={() => alert(`Seat selection for ${trip.operator} connects in Slice 06!`)}
-                      className="bg-teal-brand hover:bg-teal-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
+                    <Link
+                      to={`/trips/${trip.id}/seats?template=${encodeURIComponent(trip.template)}&fare=${trip.fare}&op=${encodeURIComponent(trip.operator)}`}
+                      className="inline-block bg-teal-brand hover:bg-teal-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
                     >
                       Select Seats
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))

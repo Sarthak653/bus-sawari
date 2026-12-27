@@ -90,7 +90,7 @@ Authentication: **Email + Password (`bcrypt`) + JWT** (`Authorization: Bearer <t
 ### Passenger Flow
 1. **Search Trips:** Pick `From` city, `To` city, `Departure Date` (AD/BS toggle synced via `nepali-date-converter` or equivalent), and passenger count.
 2. **Browse & Filter:** View matching trips with price, departure/arrival time, operator rating, **bus category** (Tourist, Sofa, AC, Deluxe, HiAce/Micro), and **amenities** (WiFi, Charging Port, AC, Water, Blanket, Reclining).
-3. **Select Seats:** View standardized SOP seat map showing real-time statuses: `Available`, `Selected`, `Locked (hold)`, `Booked`. Picking seats triggers a **10-minute temporary seat lock** (countdown timer displayed).
+3. **Select Seats:** View standardized SOP seat map showing real-time statuses: `Available`, `Selected`, `Locked (hold)`, `Booked`. Picking seats triggers a **5-minute temporary seat lock** (countdown timer displayed).
 4. **Boarding & Dropping Points:** Choose specific pickup (e.g., Kalanki, Gongabu, Koteshwor) and drop-off points for the trip.
 5. **Checkout & Payment:** Review fare summary → submit simulated payment (`Success` / `Fail` / `Timeout` testable in demo mode). Payment layer uses an adapter interface so eSewa/Khalti sandbox can be plugged in later.
 6. **QR E-Ticket:** On success, booking moves to `confirmed`, a unique booking code + QR payload is generated, and passenger can view or **download PDF e-ticket**.
@@ -167,7 +167,7 @@ bus-sawari/
 ```
 
 ### Concurrency & Seat Lock Strategy (PostgreSQL)
-- Uses a `seat_locks` table with `expires_at` (`NOW() + INTERVAL '10 minutes'`) and a **unique constraint** on `(trip_id, seat_code)` for active locks, plus a unique partial index or constraint on confirmed `booking_seats (trip_id, seat_code)`.
+- Uses a `seat_locks` table with `expires_at` (`NOW() + INTERVAL '5 minutes'`) and a **unique constraint** on `(trip_id, seat_code)` for active locks, plus a unique partial index or constraint on confirmed `booking_seats (trip_id, seat_code)`.
 - Locking and confirming bookings run inside **`BEGIN ... COMMIT` PostgreSQL transactions** with row-level locking (`SELECT ... FOR UPDATE` on expired lock cleanup + conflict check).
 - Expired locks (`expires_at <= NOW()`) are ignored by availability queries and pruned cleanly inside lock attempts and a lightweight periodic cleanup job.
 
