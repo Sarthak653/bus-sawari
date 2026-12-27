@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./modules/auth/auth.routes');
+const adminRoutes = require('./modules/admin/admin.routes');
+const operatorRoutes = require('./modules/operator/operator.routes');
 
 const app = express();
 
@@ -23,6 +25,10 @@ app.get('/api/v1/health', (req, res) => {
 
 // Auth routes (Slice 03)
 app.use('/api/v1/auth', authRoutes);
+
+// Admin & Operator core routes (Slice 04)
+app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/operator', operatorRoutes);
 
 // 404 fallback
 app.use((req, res) => {
