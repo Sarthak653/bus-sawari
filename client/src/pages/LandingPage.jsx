@@ -1,21 +1,22 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 
 const CITIES = ['Kathmandu', 'Pokhara', 'Chitwan', 'Butwal', 'Lumbini', 'Biratnagar', 'Dharan'];
 
 export default function LandingPage() {
+  const navigate = useNavigate();
   const [calMode, setCalMode] = useState('AD');
   const [fromCity, setFromCity] = useState('Kathmandu');
   const [toCity, setToCity] = useState('Pokhara');
   const [passengers, setPassengers] = useState('2 Adults');
-  const [notice, setNotice] = useState('');
 
   function handleSearch(e) {
     e.preventDefault();
-    setNotice(
-      `Search ready: ${fromCity} → ${toCity} (${calMode === 'AD' ? '2026-12-25 AD' : '2083-09-10 BS'}, ${passengers}). Live trip results connect in Slice 05!`
+    const dateLabel = calMode === 'AD' ? '2026-12-25 (AD)' : '2083-09-10 (BS)';
+    navigate(
+      `/search?from=${encodeURIComponent(fromCity)}&to=${encodeURIComponent(toCity)}&date=${encodeURIComponent(dateLabel)}&pax=${encodeURIComponent(passengers)}`
     );
   }
 
@@ -162,12 +163,6 @@ export default function LandingPage() {
               Search
             </button>
           </form>
-
-          {notice && (
-            <div className="mt-4 bg-amber-brand/20 border border-amber-brand/50 text-amber-100 rounded-xl px-4 py-3 text-sm">
-              {notice}
-            </div>
-          )}
         </div>
       </section>
 

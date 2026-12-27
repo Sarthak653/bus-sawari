@@ -3,6 +3,7 @@ const cors = require('cors');
 const authRoutes = require('./modules/auth/auth.routes');
 const adminRoutes = require('./modules/admin/admin.routes');
 const operatorRoutes = require('./modules/operator/operator.routes');
+const publicRoutes = require('./modules/public/public.routes');
 
 const app = express();
 
@@ -22,6 +23,9 @@ app.get('/api/v1/health', (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Public catalog & trip search routes (Slice 05)
+app.use('/api/v1', publicRoutes);
 
 // Auth routes (Slice 03)
 app.use('/api/v1/auth', authRoutes);
