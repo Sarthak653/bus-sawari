@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
 import SearchResultsPage from './pages/SearchResultsPage.jsx';
+import SeatSelectionPage from './pages/SeatSelectionPage.jsx';
 import OperatorDashboard from './pages/OperatorDashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 
@@ -14,6 +15,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/search" element={<SearchResultsPage />} />
+          <Route path="/trips/:tripId/seats" element={<SeatSelectionPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/operator" element={<OperatorDashboard />} />
