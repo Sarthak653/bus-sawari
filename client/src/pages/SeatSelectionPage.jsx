@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useSearchParams, useParams } from 'react-router-dom';
+import { Link, useSearchParams, useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 
@@ -33,6 +33,7 @@ const LOCKED = new Set(['B2', 'A3', 'M3']);
 
 export default function SeatSelectionPage() {
   const { tripId } = useParams();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const initialTemplate = params.get('template') || 'STANDARD_2X2_35';
   const fare = Number(params.get('fare') || 1200);
@@ -66,9 +67,9 @@ export default function SeatSelectionPage() {
       setError('Select at least 1 seat to hold and continue.');
       return;
     }
-    alert(
-      `Seats locked (${selected.join(', ')}) for 5 minutes! Checkout & eSewa/Khalti sandbox connect in Slice 07.`
-    );
+    navigate('/checkout', {
+      state: { tripId, operator, seats: selected, fare, boarding, dropping },
+    });
   }
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
